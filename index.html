@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логопедические материалы | Магазин</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Шапка в стиле Wildberries */
+        .header {
+            background: linear-gradient(90deg, #cb11ab 0%, #481173 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #ffcc00;
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 600px;
+            margin: 0 40px;
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 45px 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #cb11ab;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .header-icon {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 12px;
+            gap: 4px;
+        }
+
+        .header-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Категории */
+        .categories {
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+            padding: 15px 0;
+        }
+
+        .categories-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+            overflow-x: auto;
+        }
+
+        .category-tab {
+            padding: 8px 16px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+            border-radius: 20px;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .category-tab:hover, .category-tab.active {
+            background: #f0f0f0;
+            color: #cb11ab;
+            font-weight: 600;
+        }
+
+        /* Основной контент */
+        .main-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        /* Сетка товаров как на WB */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            transform: translateY(-4px);
+        }
+
+        .product-image-container {
+            position: relative;
+            padding-top: 100%;
+            overflow: hidden;
+            background: #f8f8f8;
+        }
+
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #f91155;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-info {
+            padding: 12px;
+        }
+
+        .price-block {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #cb11ab;
+        }
+
+        .old-price {
+            font-size: 14px;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .product-title {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .stars {
+            color: #ffa500;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 10px;
+            background: #cb11ab;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #481173;
+        }
+
+        /* Модальное окно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 10;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .modal-body {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .modal-gallery {
+            flex: 1;
+            min-width: 300px;
+            background: #f8f8f8;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .modal-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 5;
+        }
+
+        .carousel-btn.prev { left: 15px; }
+        .carousel-btn.next { right: 15px; }
+
+        .modal-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .modal-price {
+            font-size: 32px;
+            font-weight: bold;
+            color: #cb11ab;
+            margin-bottom: 20px;
+        }
+
+        .modal-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .modal-buy-btn {
+            width: 100%;
+            padding: 16px;
+            background: #cb11ab;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .modal-buy-btn:hover {
+            background: #481173;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .search-bar {
+                display: none;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .modal-body {
+                flex-direction: column;
+            }
+            
+            .modal-gallery {
+                min-height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span>📚</span> ЛогоМаркет
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Поиск материалов...">
+                <button class="search-btn">Найти</button>
+            </div>
+            <div class="header-icons">
+                <div class="header-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    <span>Войти</span>
+                </div>
+                <div class="header-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    <span>Избранное</span>
+                </div>
+                <div class="header-icon">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span>Корзина</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Категории -->
+    <nav class="categories">
+        <div class="categories-container">
+            <button class="category-tab active" onclick="filterCategory('all')">Все материалы</button>
+            <button class="category-tab" onclick="filterCategory('disgrafia')">Дисграфия</button>
+            <button class="category-tab" onclick="filterCategory('pocherk')">Коррекция почерка</button>
+            <button class="category-tab" onclick="filterCategory('chtenie')">Техника чтения</button>
+            <button class="category-tab" onclick="filterCategory('math')">Математика</button>
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <main class="main-container">
+        <h1 class="section-title">Популярные материалы</h1>
+        
+        <div class="products-grid" id="products-container">
+            <!-- Товары будут добавлены через JavaScript -->
+        </div>
+    </main>
+
+    <!-- Модальное окно -->
+    <div class="modal-overlay" id="product-modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div class="modal-body">
+                <div class="modal-gallery">
+                    <button class="carousel-btn prev" onclick="changeImage(-1)">‹</button>
+                    <img src="" alt="" id="modal-img">
+                    <button class="carousel-btn next" onclick="changeImage(1)">›</button>
+                </div>
+                <div class="modal-info">
+                    <h2 class="modal-title" id="modal-title"></h2>
+                    <div class="modal-price" id="modal-price"></div>
+                    <p class="modal-desc" id="modal-desc"></p>
+                    <button class="modal-buy-btn" id="modal-buy-btn">Добавить в корзину</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // База данных товаров
+        const products = [
+            {
+                id: 1,
+                category: 'disgrafia',
+                title: 'Дисграфия на почве нарушения языкового анализа и синтеза. Рабочая тетрадь',
+                shortDesc: 'Комплекс упражнений для коррекции дисграфии',
+                fullDesc: 'Полноценное пособие для работы с детьми, имеющими нарушения письменной речи на почве несформированности языкового анализа и синтеза. Включает упражнения на развитие фонематического восприятия, анализа и синтеза, навыки звуко-буквенного анализа. Подходит для детей 7-12 лет.',
+                price: 450,
+                oldPrice: 650,
+                rating: 4.9,
+                reviews: 127,
+                images: [
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600',
+                    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600',
+                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 2,
+                category: 'disgrafia',
+                title: 'Оптико-пространственная дисграфия. Альбом заданий',
+                shortDesc: 'Коррекция пространственных нарушений письма',
+                fullDesc: 'Специализированное пособие для коррекции оптико-пространственной дисграфии. Содержит упражнения на развитие зрительно-пространственного восприятия, ориентировку в пространстве, различение похожих букв. Включает прописи, графические диктанты и упражнения на развитие зрительной памяти.',
+                price: 380,
+                oldPrice: 550,
+                rating: 4.8,
+                reviews: 94,
+                images: [
+                    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600',
+                    'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 3,
+                category: 'pocherk',
+                title: 'Коррекция почерка 7-14 лет. Полный курс',
+                shortDesc: 'Улучшение каллиграфии и скорости письма',
+                fullDesc: 'Комплексная программа по исправлению почерка для школьников. Включает упражнения на развитие мелкой моторики, правильную постановку руки, соединение букв, скорость письма. Рассчитан на 3 месяца занятий. Подходит как для индивидуальных, так и для групповых занятий.',
+                price: 520,
+                oldPrice: 750,
+                rating: 4.9,
+                reviews: 215,
+                images: [
+                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600',
+                    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600',
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 4,
+                category: 'chtenie',
+                title: 'Развитие техники чтения: от буквы к слогам',
+                shortDesc: 'Первый этап обучения чтению',
+                fullDesc: 'Пособие для начального этапа обучения чтению. Содержит упражнения на узнавание букв, слияние букв в слоги, чтение прямых и обратных слогов. Включает игровые задания, слоговые таблицы, чистоговорки. Рекомендуется для детей 5-7 лет и детей с трудностями в обучении.',
+                price: 350,
+                oldPrice: 500,
+                rating: 4.7,
+                reviews: 156,
+                images: [
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600',
+                    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 5,
+                category: 'chtenie',
+                title: 'Развитие техники чтения: от слогов к слову',
+                shortDesc: 'Второй этап - чтение слов и предложений',
+                fullDesc: 'Продолжение курса по развитию техники чтения. Упражнения на чтение слов разной слоговой структуры, предложений, коротких текстов. Включает задания на развитие антиципации, сознательности чтения, выразительности. Подходит для детей 6-9 лет.',
+                price: 380,
+                oldPrice: 520,
+                rating: 4.8,
+                reviews: 143,
+                images: [
+                    'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600',
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 6,
+                category: 'math',
+                title: 'Математика: счет 1-10. Рабочая тетрадь',
+                shortDesc: 'Первые шаги в математике',
+                fullDesc: 'Пособие для формирования представлений о числе и счете в пределах 10. Включает упражнения на соотнесение числа и количества, состав числа, сравнение чисел, простые примеры. Красочные задания с персонажами делают обучение увлекательным. Для детей 5-7 лет.',
+                price: 290,
+                oldPrice: 420,
+                rating: 4.9,
+                reviews: 201,
+                images: [
+                    'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600',
+                    'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 7,
+                category: 'math',
+                title: 'Математика: счет до 20. Переход через десяток',
+                shortDesc: 'Сложение и вычитание в пределах 20',
+                fullDesc: 'Продвинутый уровень счета. Упражнения на сложение и вычитание с переходом через десяток, решение примеров в столбик, состав чисел второго десятка. Включает логические задачи и задания на развитие математического мышления. Для детей 7-9 лет.',
+                price: 320,
+                oldPrice: 480,
+                rating: 4.7,
+                reviews: 167,
+                images: [
+                    'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600',
+                    'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600'
+                ],
+                buyLink: '#'
+            },
+            {
+                id: 8,
+                category: 'math',
+                title: 'Математика: решение задач. 1-2 класс',
+                shortDesc: 'Учимся решать текстовые задачи',
+                fullDesc: 'Пособие по формированию навыка решения текстовых задач. Включает задачи на сложение и вычитание, простые и составные задачи, задачи на увеличение/уменьшение числа. Обучает алгоритму решения, выделению условия и вопроса. Для школьников 7-9 лет.',
+                price: 350,
+                oldPrice: 500,
+                rating: 4.8,
+                reviews: 189,
+                images: [
+                    'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600',
+                    'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600',
+                    'https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=600'
+                ],
+                buyLink: '#'
+            }
+        ];
+
+        let currentProduct = null;
+        let currentImageIndex = 0;
+
+        // Отрисовка товаров
+        function renderProducts(filter = 'all') {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            const filtered = filter === 'all' 
+                ? products 
+                : products.filter(p => p.category === filter);
+            
+            filtered.forEach(product => {
+                const discount = Math.round((1 - product.price / product.oldPrice) * 100);
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.onclick = (e) => {
+                    if (!e.target.classList.contains('add-to-cart')) {
+                        openModal(product.id);
+                    }
+                };
+                
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.images[0]}" alt="${product.title}" class="product-image">
+                        <span class="discount-badge">-${discount}%</span>
+                        <button class="favorite-btn">♡</button>
+                    </div>
+                    <div class="product-info">
+                        <div class="price-block">
+                            <span class="current-price">${product.price} ₽</span>
+                            <span class="old-price">${product.oldPrice} ₽</span>
+                        </div>
+                        <div class="product-title">${product.title}</div>
+                        <div class="rating">
+                            <span class="stars">★</span>
+                            <span>${product.rating}</span>
+                            <span>• ${product.reviews} отзывов</span>
+                        </div>
+                        <button class="add-to-cart" onclick="openModal(${product.id})">В корзину</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Фильтрация
+        function filterCategory(category) {
+            document.querySelectorAll('.category-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            renderProducts(category);
+        }
+
+        // Модальное окно
+        function openModal(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            currentImageIndex = 0;
+            
+            document.getElementById('modal-img').src = currentProduct.images[0];
+            document.getElementById('modal-title').textContent = currentProduct.title;
+            document.getElementById('modal-price').textContent = `${currentProduct.price} ₽`;
+            document.getElementById('modal-desc').textContent = currentProduct.fullDesc;
+            document.getElementById('modal-buy-btn').onclick = () => {
+                window.open(currentProduct.buyLink, '_blank');
+            };
+            
+            document.getElementById('product-modal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('product-modal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        function changeImage(direction) {
+            if (!currentProduct) return;
+            
+            currentImageIndex += direction;
+            if (currentImageIndex < 0) currentImageIndex = currentProduct.images.length - 1;
+            if (currentImageIndex >= currentProduct.images.length) currentImageIndex = 0;
+            
+            document.getElementById('modal-img').src = currentProduct.images[currentImageIndex];
+        }
+
+        // Закрытие по клику вне модалки
+        document.getElementById('product-modal').onclick = (e) => {
+            if (e.target.id === 'product-modal') closeModal();
+        };
+
+        // Инициализация
+        renderProducts();
+    </script>
+</body>
+</html>
